@@ -629,6 +629,7 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookInitPackageR
         DexKit.INSTANCE.initDexKit(loadPackageParam);
         DisableAd.interceptAd(loadPackageParam.classLoader);
         DisableAd.disableReport(loadPackageParam.classLoader);
+        RnHealthCards.hook(loadPackageParam.classLoader);
         DisableAd.hideAqView(loadPackageParam.classLoader);
         DisableAd.disableFaceEntranceConfig(loadPackageParam.classLoader);
 
