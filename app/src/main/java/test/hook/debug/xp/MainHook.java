@@ -30,6 +30,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -435,6 +436,21 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookInitPackageR
                         XposedHelpers.callMethod(bleNotifyModel, "updatePhoneStatus", 0);
                         XposedHelpers.callMethod(bleNotifyModel, "alertInCallStop");
                     }).start();
+                }
+            }
+        });
+
+        // 补充通话提醒的过滤条件
+        XposedHelpers.findAndHookMethod("com.xiaomi.fitness.notify.util.NotificationFilterHelper", classLoader, "isWechatNeedFilter", String.class, new XC_MethodHook() {
+            @Override
+            protected void afterHookedMethod(MethodHookParam param) throws Throwable {
+                super.afterHookedMethod(param);
+                if ((boolean) param.getResult()) return;
+                String text = (String) param.args[0];
+                // 登录 XX 电脑 （Windows，Mac，Linux）
+                List<String> filter = Arrays.asList("登录 Windows 电脑", "登录 Mac 电脑", "登录 Linux 电脑");
+                if (filter.contains(text)) {
+                    param.setResult(true);
                 }
             }
         });
