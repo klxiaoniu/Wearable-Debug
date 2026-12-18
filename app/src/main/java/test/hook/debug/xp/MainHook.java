@@ -448,8 +448,12 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookInitPackageR
                 if ((boolean) param.getResult()) return;
                 String text = (String) param.args[0];
                 // 登录 XX 电脑 （Windows，Mac，Linux）
-                List<String> filter = Arrays.asList("登录 Windows 电脑", "登录 Mac 电脑", "登录 Linux 电脑");
+                List<String> filter = Arrays.asList("登录 Windows 电脑", "登录 Mac 电脑", "登录 Linux 电脑", "更新准备中...");
                 if (filter.contains(text)) {
+                    param.setResult(true);
+                }
+                // 下载进度：X%
+                if (text.matches("^下载进度：(100|[1-9]?\\d)%$")) {
                     param.setResult(true);
                 }
             }
